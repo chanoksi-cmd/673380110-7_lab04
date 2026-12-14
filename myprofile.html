@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Aom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #f3fbfe; --card: #ffffff; --text: #3E6A75; --soft: #CAEDF7; }
+    body.dark { --bg: #1f3b4d; --card: #2b4d62; --text: #ffffff; --soft: #16303f; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { background: var(--bg); color: var(--text); font-family: Poppins, sans-serif; }
+    .topbar { background: var(--card); }
+    .topbar a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, var(--soft), #A3E0F0 130%); min-height: 90vh; }
+    .photo { width: 320px; max-width: 100%; transition: .3s; }
+    .photo:hover { transform: scale(.9); }
+    h2 { font-weight: 700; margin-bottom: 2rem; }
+    h2::after { content: ""; display: block; width: 60px; height: 4px; background: #3aa6c1; margin: 8px auto 0; }
+    section { padding: 70px 0; }
+    .box { background: var(--card); color: var(--text); border-radius: 16px; padding: 24px; height: 100%;
+           box-shadow: 0 8px 24px rgba(31,59,77,.12); }
+    .list-group-item { background: var(--card); color: var(--text); }
+    .btn-main { background: #2f8ca5; color: #fff; border-radius: 30px; padding: 8px 24px; }
+    .btn-main:hover { background: #1f6c80; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar sticky-top shadow-sm py-3">
+    <div class="container d-flex flex-wrap justify-content-center gap-4">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="home" class="hero d-flex align-items-center text-center text-md-start py-5">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-7">
+          <p id="greeting"></p>
+          <h1 class="display-4 fw-bold">Pornchanok Singdee (Aom)</h1>
+          <p class="lead">My Portfolio</p>
+          <button class="btn btn-main" onclick="changeTheme()">new</button>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="doraemon.png" alt="Profile photo" class="photo">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="text-center">
+    <div class="container">
+      <h2>Personal Information</h2>
+      <div class="box mx-auto" style="max-width: 600px">
+        <p><strong>Full name:</strong> Pornchanok Singdee</p>
+        <p><strong>Nickname:</strong> Aom</p>
+        <p><strong>Student ID:</strong> 673380110-7</p>
+        <p class="mb-0"><strong>Hometown:</strong> Phon Phisai, Nong Khai</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="text-center">
+    <div class="container">
+      <h2>Education</h2>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="box"><h5>Primary school</h5><p class="mb-0">Jumphon Phonphisai School</p></div></div>
+        <div class="col-md-4"><div class="box"><h5>High school</h5><p class="mb-0">Chumphon Phonphisai School</p></div></div>
+        <div class="col-md-4"><div class="box"><h5>Now</h5><p class="mb-0">College of Computing, Khon Kaen University (GIS, 3rd year)</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="text-center">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="box">
+            <h5>Software</h5>
+            <ul id="softwareList" class="list-group list-group-flush mb-3">
+              <li class="list-group-item">QGIS</li>
+              <li class="list-group-item">ArcGIS</li>
+              <li class="list-group-item">PostGIS / pgAdmin</li>
+            </ul>
+            <div class="input-group">
+              <input type="text" id="skillInput" class="form-control" placeholder="เพิ่มทักษะ">
+              <button class="btn btn-main" onclick="addSkill()">add</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="box">
+            <h5>Programming</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item">Python</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="text-center">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="box"><h5>Rayong Project</h5><p class="mb-0">Land use and environmental problems in Rayong Province</p></div></div>
+        <div class="col-md-4"><div class="box"><h5>Spatial Data Processing</h5><p class="mb-0">Housing suitability and disaster risk</p></div></div>
+        <div class="col-md-4"><div class="box"><h5>FGDS Mini-Project</h5><p class="mb-0">Spatial database, hydrography layer</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="text-center">
+    <div class="container">
+      <h2>Links</h2>
+      <p class="mb-5"><a class="btn btn-main" href="https://geoinformatics.kku.ac.th/" target="_blank">Geoinformatics, Khon Kaen University</a></p>
+
+      <h2>Map: Khon Kaen University</h2>
+      <div class="ratio ratio-21x9 mb-5">
+        <iframe src="https://www.google.com/maps?q=Khon+Kaen+University&output=embed" title="Map of Khon Kaen University"></iframe>
+      </div>
+
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:pornchanok.si@kkumail.com">pornchanok.si@kkumail.com</a></p>
+    </div>
+  </section>
+
+  <script>
+    var hour = new Date().getHours();
+    var msg = "Evening";
+    if (hour < 12) {
+      msg = "Morning";
+    } else if (hour < 18) {
+      msg = "Afternoon";
+    }
+    document.getElementById("greeting").textContent =
+      msg + " | today " + new Date().toLocaleDateString("th-TH");
+
+    function changeTheme() {
+      document.body.classList.toggle("dark");
+    }
+
+    function addSkill() {
+      var input = document.getElementById("skillInput");
+      if (input.value == "") return;
+      var li = document.createElement("li");
+      li.className = "list-group-item";
+      li.textContent = input.value;
+      document.getElementById("softwareList").appendChild(li);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
